@@ -1,0 +1,12 @@
+Part,Qty,Unit price (INR),Total (INR),Used for
+5mm cast acrylic sheet 300x200mm (laser cut),1,400,400,all arm parts
+SG90 micro servo,2,120,240,shoulder A and B
+ESP32 DevKit,1,400,400,controller + WiFi remote
+half breadboard,2,60,120,mounting the ESP32
+jumper wires,1,60,60,wiring
+M3 x16-20mm bolts + nylon lock nuts,10,8,80,elbow and hub pivots
+M3 nylon washers,14,2,28,between rotating links
+4x AA battery holder + cells,1,120,120,servo power
+pen (~13mm barrel),1,20,20,drawing
+CA glue,1,40,40,horn to link bonds
+Total,,,1508,
