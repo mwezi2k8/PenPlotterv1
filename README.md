@@ -58,7 +58,26 @@ For every point, the code works out where the elbow has to be. The proximal link
 
 </div>
 
-`cad/gen_5bar.py` writes `cad/xlr8_5bar_parts.dxf`. Change the servo slot, link lengths or pen size at the top of the script and run it again to get a new DXF. Parts are drawn at true size, so set about 0.15mm kerf in the laser software.
+| Part | Qty | What it does |
+| --- | --- | --- |
+| <img width="220" alt="base" src="images/parts/fusion-base.png" /> Base | 1 | holds servo A, the riser for servo B, and bolts onto the chassis through 4 slots |
+| <img width="140" alt="riser" src="images/parts/fusion-servo-b-riser.png" /> Servo B riser | 1 | lifts servo B 10mm so the two chains move in different layers and never collide |
+| <img width="200" alt="proximal" src="images/parts/fusion-proximal-link.png" /> Proximal link | 2 | short stiff arm glued to each servo horn |
+| <img width="220" alt="distal" src="images/parts/fusion-distal-link.png" /> Distal link | 2 | long arm with triangle cutouts to save weight but stay stiff |
+| <img width="170" alt="hub" src="images/parts/fusion-hub.png" /> Hub | 1 | joins both chains on one bolt and clamps the pen holder |
+
+`cad/gen_5bar.py` writes `cad/xlr8_5bar_parts.dxf`, and `cad/make_steps.py` exports every part as a STEP file into `cad/step`. Change the servo slot, link lengths or pen size at the top of the scripts and run them again. Parts are drawn at true size, so set about 0.15mm kerf in the laser software.
+
+## 3D printed parts
+
+| Part | Qty | What it does |
+| --- | --- | --- |
+| <img width="130" alt="nut cap" src="images/parts/nut-lock-cap.png" /> Nut lock cap | 1 per pivot | hex pocket stops the M3 lock nut from turning and covers it so nothing snags |
+| <img width="130" alt="gusset" src="images/parts/shoulder-gusset.png" /> Shoulder gusset | 2 | braces the glued shoulder joint so the link can't tilt on the horn |
+| <img width="130" alt="housing" src="images/parts/pen-holder-housing.png" /> Pen holder housing | 1 | plugs into the hub's 13mm pen bore and guides the carriage |
+| <img width="130" alt="carriage" src="images/parts/pen-holder-carriage.png" /> Pen carriage | 1 | grips the pen and slides in the housing, so the pen floats on the paper |
+
+STL and 3MF files are in `cad/3d-print`.
 
 ## Firmware
 
@@ -96,11 +115,11 @@ The base has 4 slots to bolt it onto the bot chassis. The full assembly and cali
 
 | Folder | What's inside |
 | --- | --- |
-| `cad` | DXF for laser cutting + the Python script that generates it |
+| `cad` | DXF + generator script, STEP files (`cad/step`) and their export script, 3D print files (`cad/3d-print`) |
 | `code` | IK and shape path generator |
 | `firmware` | calibration sketch and the final WiFi remote code |
 | `docs/build-guide` | step by step assembly and calibration guide |
-| `images`, `media` | build photos, plots and the motion test video |
+| `images`, `media` | build photos, part renders, plots and the motion test video |
 
 ## BOM
 
@@ -113,9 +132,10 @@ The base has 4 slots to bolt it onto the bot chassis. The full assembly and cali
 | jumper wires | 1 | 60 | 60 | wiring |
 | M3 x16-20mm bolts + nylon lock nuts | 10 | 8 | 80 | elbow and hub pivots |
 | M3 nylon washers | 14 | 2 | 28 | between rotating links |
+| PLA filament (~40g) | 1 | 60 | 60 | nut caps, gussets, pen holder |
 | 4x AA battery holder + cells | 1 | 120 | 120 | servo power |
 | pen (~13mm barrel) | 1 | 20 | 20 | drawing |
 | CA glue | 1 | 40 | 40 | horn to link bonds |
-| **Total** | | | **1508** | |
+| **Total** | | | **1568** | |
 
 Same list in [BOM.csv](BOM.csv).
