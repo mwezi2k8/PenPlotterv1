@@ -17,12 +17,11 @@ This file:
      verified-safe zone.
   4. Prints Arduino-ready angle arrays.
 
-Run: python3 ik_and_paths.py
 """
 
 import math
 
-# ---- must match gen_5bar.py -------------------------------------------
+# ---- must match the laser-cut geometry -------------------------------------------
 D  = 60.0    # shoulder separation
 LA = 45.0    # proximal link length
 LB = 90.0    # distal link length

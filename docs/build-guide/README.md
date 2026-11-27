@@ -1,9 +1,6 @@
 # 5-Bar Pen Plotter Build Guide
 
-14 hours, from scratch. This is written to be executed in order, in
-parallel across your team. Don't reorder unless you know why.
-
-## 0. The bet you're making (read once, then don't relitigate it)
+## 0. Layout
 Both servos live on the base → ~60% less swinging mass than a serial
 2-link arm → faster settle, less vibration, better line quality and
 consistency. That's the whole reason to do this. The cost is a second
@@ -14,7 +11,7 @@ below exists to kill one of those two risks. Don't skip the washers.
 ## 1. Bill of materials
 - 5mm cast acrylic, ≥300×200mm (1 sheet, parts already nested)
 - 2x SG90 / MG90S micro servo + horns (confirm body ≈22.2×11.8mm —
-  if not, edit `SERVO_SLOT_L/W` in `gen_5bar.py` and re-cut)
+  before cutting)
 - 4x M3×10mm nylon standoffs (Servo B riser)
 - ~10x M3×16–20mm bolts + nylon-insert lock nuts (elbow + hub pivots)
 - ~14x M3 nylon washers (2 per rotating interface — do not skip)
@@ -89,19 +86,19 @@ Servo B on the riser, washer at every joint.**
    calibrating.
 
 ## 5. Calibration (do this before running any shape)
-Geometric IK angles (from `ik_and_paths.py`) assume 0° = horizontal,
+Geometric IK angles assume 0° = horizontal,
 measured from each servo's own shoulder. Your physical horn zero-glue
 position almost certainly isn't at exactly that angle. Fix:
 
 1. Command both servos to a known PWM/angle value (e.g. 90°) via a
-   basic servo-sweep test sketch.
+   servo tester or the ESP32 calibration controls.
 2. With the arm powered and both servos held at that command value,
    **measure the actual physical angle** of each proximal link off a
    protractor or against a printed angle guide.
 3. `offset = commanded_angle − measured_geometric_angle`. Apply this
    offset (and check the sign/direction — if the servo turns the wrong
    way, negate the geometric angle before adding the offset) to every
-   value coming out of `ik_and_paths.py` before sending it as a servo
+   geometric angle from IK before sending it as a servo
    command.
 4. Sanity check: command the arm to the IK angles for the **center of
    the safe zone** `(0, 80)` first. The pen tip should land roughly
@@ -109,32 +106,18 @@ position almost certainly isn't at exactly that angle. Fix:
    wildly off, your offset or sign is wrong — fix it here before
    trying a full shape.
 
-## 6. Run a shape
-`ik_and_paths.py` already:
-- Computes IK for every waypoint of the square/triangle/circle.
-- Self-verifies each one against forward kinematics (so you know the
-  math is right before hardware is involved).
-- Unwraps the angle sequences so servo commands never take the long
-  way around ±180°.
-- Prints ready-to-paste Arduino `float[]` arrays for `thetaA`/`thetaB`.
+## 6. Wiring
 
-Apply your §5 calibration offset to those arrays (either in a
-post-processing step, or bake it into the Arduino loop:
-`servo.write(thetaA[i] + OFFSET_A)`), then step through the array with
-a small delay between points (start with 150–250ms/point, tighten once
-it's stable — too fast will bounce the pen off the paper). If a shape
-comes out mirrored or rotated, it's almost always a sign error in the
-calibration offset, not a geometry bug — the IK has already been
-verified against forward kinematics for every point in this file.
+![Pen plotter wiring diagram](../../images/penplotter-wiring.png)
+
+[KiCad schematic](../../PenPlotter_Wiring.kicad_sch)
 
 ## 7. Start with the basic shapes
 
 Try the square, triangle and circle before the lamp path. Check the pivot washers and look for loose joints before moving the arm under power.
 
-## 8. Files in this delivery
+## 8. Drawings and previews
 - `5bar_parts.dxf` — laser-ready parts, true size, kerf-uncompensated
-- `gen_5bar.py` — parametric generator (edit constants, re-run, re-cut)
-- `ik_and_paths.py` — IK, FK self-check, shape waypoints, Arduino arrays
 - [Cut sheet preview](../../images/dxf-preview.png) — what you're about to cut
 - [Workspace plot](../../images/workspace.png) — reachable zone, used to size La/Lb/d
 - `shapes_check.png` — simulated pen paths for square/triangle/circle

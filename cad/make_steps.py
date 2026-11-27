@@ -1,5 +1,5 @@
 """STEP export for the 5-bar pen plotter parts.
-All dimensions copied from gen_5bar.py. Each part is a 5 mm solid,
+Dimensions match the laser-cut parts. Each part is a 5 mm solid,
 bottom face on Z=0, with its main pivot / centre at the XY origin."""
 import sys
 import cadquery as cq

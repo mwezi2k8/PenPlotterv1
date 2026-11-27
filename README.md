@@ -2,7 +2,7 @@
 
 By Mwezi
 
-![Assembled pen plotter mounted on the bot](images/cover.jpg)
+![Assembled pen plotter with the pen fitted](images/arm-with-pen.jpg)
 
 A two-servo parallel linkage that draws with a pen and takes commands over Wi-Fi.
 
@@ -38,7 +38,7 @@ For every point, the code works out where the elbow has to be. The proximal link
 
 ![shapes](images/shapes-check.png)
 
-`ik_and_paths.py` checks every point with forward kinematics before it goes anywhere near the servos. The firmware breaks each move into small steps so the servos have time to get there, because they don't report their position back.
+The firmware breaks each move into small steps so the servos have time to get there, because they don't report their position back.
 
 ## Laser cut parts
 
@@ -52,7 +52,7 @@ For every point, the code works out where the elbow has to be. The proximal link
 | [Distal link](images/parts/fusion-distal-link.png) | 2 | long arm with triangle cutouts to save weight but stay stiff |
 | [Hub](images/parts/fusion-hub.png) | 1 | joins both chains on one bolt and clamps the pen holder |
 
-`cad/gen_5bar.py` writes `cad/5bar_parts.dxf`, and `cad/make_steps.py` exports every part as a STEP file into `cad/step`. Change the servo slot, link lengths or pen size at the top of the scripts and run them again. Parts are drawn at true size, so set about 0.15mm kerf in the laser software.
+[DXF cut sheet](cad/5bar_parts.dxf) and [STEP files](cad/step). Parts are drawn at true size, so set about 0.15mm kerf in the laser software.
 
 ## 3D printed parts
 
@@ -63,27 +63,32 @@ For every point, the code works out where the elbow has to be. The proximal link
 | [Pen holder housing](images/parts/pen-holder-housing.png) | 1 | plugs into the hub's 13mm pen bore and guides the carriage |
 | [Pen carriage](images/parts/pen-holder-carriage.png) | 1 | grips the pen and slides in the housing, so the pen floats on the paper |
 
-STL and 3MF files are in `cad/3d-print`.
+STL, 3MF and STEP files are in [`cad/3d-print`](cad/3d-print).
 
 ## Firmware
 
 | File | What it does |
 | --- | --- |
-| `firmware/servo_jog_calibration/servo_jog_calibration.ino` | move each servo from the serial monitor (`A90`, `B45`, `Z`, `C`) to find the calibration offsets |
-| `firmware/arm_remote_esp32/arm_remote_esp32.ino` | the final code: WiFi remote, IK, smooth moves and all the shapes |
-| `code/ik_and_paths.py` | IK, FK check, shape paths and Arduino angle arrays |
+| Servo calibration | move each servo from the serial monitor (`A90`, `B45`, `Z`, `C`) to find the calibration offsets |
+| Wi-Fi remote | the final code: WiFi remote, IK, smooth moves and all the shapes |
 
 The code was written with help from AI. The IK was checked with forward kinematics in Python, and the arm has been moved on the hardware, but the servos were replaced, so the offsets in the final code are still placeholders. Redo the calibration before drawing.
 
 ### Setup
 
 1. Install the ESP32 board package and the `ESP32Servo` library in the Arduino IDE
-2. Flash `servo_jog_calibration.ino`, command a known angle, measure the real link angle, and work out `OFFSET_A`, `OFFSET_B`, `DIR_A` and `DIR_B`
-3. Put those values at the top of `arm_remote_esp32.ino` and flash it
+2. Flash the servo calibration firmware, command a known angle, measure the real link angle, and work out `OFFSET_A`, `OFFSET_B`, `DIR_A` and `DIR_B`
+3. Put those values at the top of the Wi-Fi remote firmware and flash it
 4. Connect your phone to the `ArmRemote` WiFi (password `drawpen1`) and open the IP the serial monitor prints
 5. Press HOME first, then try a shape
 
 Power the servos from a separate battery pack, not the ESP32, and tie all the grounds together.
+
+## Wiring
+
+![Pen plotter wiring diagram](images/penplotter-wiring.png)
+
+[KiCad schematic](PenPlotter_Wiring.kicad_sch)
 
 ## Mounting
 
@@ -97,9 +102,8 @@ The base has 4 slots to bolt it onto the bot chassis. The full assembly and cali
 
 | Folder | What's inside |
 | --- | --- |
-| `cad` | DXF + generator script, STEP files (`cad/step`) and their export script, 3D print files (`cad/3d-print`) |
-| `code` | IK and shape path generator |
-| `firmware` | calibration sketch and the final WiFi remote code |
+| `cad` | DXF, STEP and 3D print files |
+| `firmware` | ESP32 calibration and Wi-Fi remote firmware |
 | `docs/build-guide` | step by step assembly and calibration guide |
 | `images`, `media` | build photos, part renders, plots and the motion test video |
 
@@ -118,6 +122,9 @@ The base has 4 slots to bolt it onto the bot chassis. The full assembly and cali
 | 4x AA battery holder + cells | 1 | 120 | 120 | servo power |
 | pen (~13mm barrel) | 1 | 20 | 20 | drawing |
 | CA glue | 1 | 40 | 40 | horn to link bonds |
-| **Total** | | | **1568** | |
+| Wooden block | 1 | | | Raises servo B |
+| Servo horn screws | | | | Servo horns |
+| Bot chassis | 1 | | | Mounting the plotter |
+| **Recorded total** | | | **1568** | |
 
 Same list in [BOM.csv](BOM.csv).

@@ -3,7 +3,7 @@
   ---------------------------------------------------
   Lets you drive Servo A and Servo B to any angle over Serial, so you
   can physically find each servo's calibration offset (see the arm
-  guide, Step 9) before trusting ik_and_paths.py's output.
+  guide, Step 9) before running drawing paths.
 
   Works on ESP32 (ESP32Servo) or plain Arduino/Pico-with-Servo-lib --
   swap the include/attach lines marked below if you're not on ESP32.

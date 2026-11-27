@@ -8,8 +8,7 @@
   apart from each other.
 
   BEFORE YOU FLASH THIS: OFFSET_A, OFFSET_B, DIR_A, DIR_B below are
-  filled in with your verified calibration -- confirmed by physical
-  jog test. HOME is defined as "both servos at command 90" and every
+  placeholders. Replace them using a physical jog test before drawing. HOME is defined as "both servos at command 90" and every
   shape is generated relative to that same point, so HOME and shape
   playback can never disagree with each other.
 
@@ -47,7 +46,7 @@ const float HOME_Y = 99.1;   // << PLACEHOLDER, depends on offsets above
 const int SERVO_A_PIN = 18;
 const int SERVO_B_PIN = 19;
 
-// 5-bar geometry -- must match gen_5bar.py / ik_and_paths.py exactly
+// 5-bar geometry -- match the built linkage
 const float D  = 60.0;
 const float LA = 45.0;
 const float LB = 90.0;
@@ -61,7 +60,7 @@ float curX = 0.0, curY = HOME_Y;         // start at HOME (both servos at 90)
 float lastThetaA = NAN, lastThetaB = NAN;  // for angle-unwrap continuity
 String statusMsg = "ready";
 
-// ---------------- Inverse kinematics (ported from ik_and_paths.py) ---------
+// ---------------- Inverse kinematics ---------
 bool elbowPos(float sx, float sy, float tx, float ty, int side,
               float &ex, float &ey) {
   float dx = tx - sx, dy = ty - sy;
@@ -147,7 +146,7 @@ bool moveTo(float x, float y) {
   return true;
 }
 
-// ---------------- Shape data (verified via ik_and_paths.py's FK check) -----
+// ---------------- Shape data (checked with forward kinematics) -----
 const int SQUARE_N = 25;
 const float SQUARE_X[] = {-21.00, -14.00, -7.00, 0.00, 7.00, 14.00, 21.00, 21.00, 21.00, 21.00, 21.00, 21.00, 21.00, 14.00, 7.00, 0.00, -7.00, -14.00, -21.00, -21.00, -21.00, -21.00, -21.00, -21.00, -21.00};
 const float SQUARE_Y[] = {78.10, 78.10, 78.10, 78.10, 78.10, 78.10, 78.10, 85.10, 92.10, 99.10, 106.10, 113.10, 120.10, 120.10, 120.10, 120.10, 120.10, 120.10, 120.10, 113.10, 106.10, 99.10, 92.10, 85.10, 78.10};
