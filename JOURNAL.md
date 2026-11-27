@@ -2,7 +2,7 @@
 
 By Mwezi
 
-Total time spent: 46 hours 30 minutes
+Total time spent: 49 hours 30 minutes
 
 ## Journal 1 — Picking the design
 Time spent: 3 hours
@@ -133,7 +133,18 @@ The brain is an ESP32 on a breadboard. Servo A signal goes to GPIO 18 and servo 
 
 ![Soldering](images/soldering.jpg)
 
-## Journal 16 — Understanding the IK
+## Journal 16 — Drawing the wiring in KiCad
+Time spent: 3 hours
+
+I had the pin numbers in the code already, but I wanted a drawing I could check without digging through the sketch every time. I used the labels on the ESP32 board and checked them against the code. D18 goes to servo A and D19 goes to servo B.
+
+The ESP32 gets power over USB and the two SG90s run off the 4x AA pack. All three share ground so the servos can read the signal from the ESP32. I gave the controller, battery and servos their own boxes and used the same labels at both ends of the signal wires. Much easier to follow than the jumper wires on the breadboard :D
+
+![Pen plotter wiring in KiCad](images/penplotter-wiring.png)
+
+[KiCad schematic](PenPlotter_Wiring.kicad_sch)
+
+## Journal 17 — Understanding the IK
 Time spent: 3 hours
 
 This was the part I had to sit with the longest. To put the pen at a point, I need the two servo angles. The idea that made it click: the proximal link can only reach points on a circle around its servo, and the elbow also has to be exactly one distal length from the target, so that's a second circle around the target. Where the two circles cross is where the elbow has to be. Once I know the elbow, the servo angle is just the direction from the servo to the elbow. I do this twice for every point, once for each servo.
@@ -142,49 +153,49 @@ This was the part I had to sit with the longest. To put the pen at a point, I ne
 
 ![IK notes](images/ik-notes.jpg)
 
-## Journal 17 — IK code and shapes
+## Journal 18 — IK code and shapes
 Time spent: 3 hours
 
 I wrote the IK in ik_and_paths.py. For every point it also runs forward kinematics on the answer to check the pen lands back on the same point, so I know the math is right before the hardware touches it. It makes the square, triangle and circle paths inside the safe zone and prints the angle arrays ready to paste into Arduino.
 
 ![Simulated shapes](images/shapes-check.png)
 
-## Journal 18 — First motion test
+## Journal 19 — First motion test
 Time spent: 2 hours
 
 First time moving the links with the servos. No pen yet, just checking that both chains move without hitting each other and that nothing binds.
 
 ![First motion test](media/first-motion-test.gif)
 
-## Journal 19 — Calibration
+## Journal 20 — Calibration
 Time spent: 2 hours
 
 The IK angles are measured from horizontal, but the horn is never glued at exactly that angle. So I wrote a small jog sketch (servo_jog_calibration.ino) where I type A90 or B45 in the serial monitor to move a servo. I command a known angle, measure the real angle of the link, and the difference is the offset I add to every angle from the IK.
 
 ![Arm with the pen](images/arm-with-pen.jpg)
 
-## Journal 20 — WiFi remote
+## Journal 21 — WiFi remote
 Time spent: 2 hours
 
 The final code (arm_remote_esp32.ino) makes the ESP32 its own WiFi hotspot with a web page: a HOME button, X/Y jog buttons and a button for every shape. Jog and shapes both go through the same IK function, so there's only one calibration to get right. HOME is set as both servos at 90, and every shape is built around that same point, so HOME and the shapes can never disagree.
 
 ![Code concepts](images/code-concepts-notes.jpg)
 
-## Journal 21 — Innovation: drawing without a pen lift
+## Journal 22 — Innovation: drawing without a pen lift
 Time spent: 1 hour 30 minutes
 
 The arm has no third servo to lift the pen, so anything I draw has to be one continuous line. The lamp design is one closed stroke. I added big single letters too (M, R, T) that use most of the safe zone.
 
 ![One stroke paths](images/one-stroke-paths.png)
 
-## Journal 22 — Innovation: smooth motion without feedback
+## Journal 23 — Innovation: smooth motion without feedback
 Time spent: 1 hour
 
 SG90s don't tell the code where they are, so if I jump straight to each point, big moves don't finish before the next command and tiny moves get stuck on friction. In moveTo() I split every move into 1.2 degree sub-steps with 28ms between them and a 60ms pause at each point. It roughly doubles the drawing time but the lines come out much cleaner. I also unwrap the angles so a servo never takes the long way around 180 degrees.
 
 ![Servo angles while drawing a circle](images/circle-motion-profile.png)
 
-## Journal 23 — Innovation: the collision fix
+## Journal 24 — Innovation: the collision fix
 Time spent: 1 hour 30 minutes
 
 The biggest problem with a 5-bar cut from one flat sheet is that both chains live in the same plane. Raising servo B by 10mm puts its whole chain in a second layer, so the arms can pass over each other. Washers between every pair of moving links stop them from rubbing, the nut caps keep the pivots from loosening, and the gusset keeps the glued shoulder from flexing. Together that's what keeps the slop out of the joints.
@@ -193,7 +204,7 @@ The biggest problem with a 5-bar cut from one flat sheet is that both chains liv
 
 ![Two layers in the real arm](images/arm-top-view.jpg)
 
-## Journal 24 — Mounting it on the bot
+## Journal 25 — Mounting it on the bot
 Time spent: 2 hours
 
 The base has slots so the arm bolts onto the bot chassis. The servos got replaced along the way, so the offsets in the code are placeholders from the old servos right now and I need to redo the calibration before the final run.
