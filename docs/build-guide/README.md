@@ -1,4 +1,4 @@
-# MRT x XLR8 — 5-Bar Pen Plotter: All-Nighter Build Guide
+# 5-Bar Pen Plotter Build Guide
 
 14 hours, from scratch. This is written to be executed in order, in
 parallel across your team. Don't reorder unless you know why.
@@ -23,7 +23,7 @@ below exists to kill one of those two risks. Don't skip the washers.
 - A hand drill + 1.5–2mm bit (on-site pilot holes, see §4)
 
 ## 2. Cut it (30–45 min machine time)
-File: `xlr8_5bar_parts.dxf` on `CUT` layer (labels on `ETCH`, optional,
+File: `5bar_parts.dxf` on `CUT` layer (labels on `ETCH`, optional,
 turn off if you don't want a second pass). Sheet 300×200mm, single 5mm
 acrylic. Set kerf offset ≈0.15mm in your laser software — parts are
 drawn at true nominal size.
@@ -127,27 +127,14 @@ comes out mirrored or rotated, it's almost always a sign error in the
 calibration offset, not a geometry bug — the IK has already been
 verified against forward kinematics for every point in this file.
 
-## 7. If you run low on time
-Cut scope in this order, not randomly:
-1. Skip "MRT" text and the bonus complex-shape — square/triangle/circle
-   are the graded minimum.
-2. Skip fine-tuning point density (drop `n_per_side`/`n` in
-   `ik_and_paths.py` for fewer, coarser waypoints — still draws the
-   shape, just less smooth).
-3. **Do not** skip the shake test or the washers — that's where
-   all-nighter builds actually fail on run day (loose joints), not in
-   the code.
-4. If Chain B genuinely won't behave (riser too fiddly under time
-   pressure), you can fall back to the serial 2-link arm design
-   (`xlr8_arm_parts.dxf` from earlier) — simpler kinematics, one servo
-   per link, no depth-offset problem at all. Slower and less accurate,
-   but a working slow arm beats a non-functional fast one on scoring
-   day. Keep that file on hand as your insurance policy.
+## 7. Start with the basic shapes
+
+Try the square, triangle and circle before the lamp path. Check the pivot washers and look for loose joints before moving the arm under power.
 
 ## 8. Files in this delivery
-- `xlr8_5bar_parts.dxf` — laser-ready parts, true size, kerf-uncompensated
+- `5bar_parts.dxf` — laser-ready parts, true size, kerf-uncompensated
 - `gen_5bar.py` — parametric generator (edit constants, re-run, re-cut)
 - `ik_and_paths.py` — IK, FK self-check, shape waypoints, Arduino arrays
-- `5bar_preview.png` — what you're about to cut
-- `workspace.png` — reachable zone, used to size La/Lb/d
+- [Cut sheet preview](../../images/dxf-preview.png) — what you're about to cut
+- [Workspace plot](../../images/workspace.png) — reachable zone, used to size La/Lb/d
 - `shapes_check.png` — simulated pen paths for square/triangle/circle

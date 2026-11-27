@@ -146,34 +146,8 @@ def _resample(pts, step=1.5):
     return out
 
 
-def mrt_text_path():
-    """'MRT' as ONE continuous stroke path (no pen lift available).
-    Connectors between letters are routed along the baseline (y=0 in
-    letter space) to keep the visible 'ghost line' between letters as
-    short and low as possible."""
-    letter_w, letter_h, gap = 14.0, 22.0, 4.0
-    total_w = 3 * letter_w + 2 * gap
-    start_x = ZONE_CX - total_w / 2
-    baseline_y = ZONE_CY - letter_h / 2
-
-    def place(local_pts, ox):
-        return [(start_x + ox + x * letter_w, baseline_y + y * letter_h)
-                for x, y in local_pts]
-
-    M = [(0, 0), (0, 1), (0.5, 0.3), (1, 1), (1, 0)]
-    R = [(0, 0), (0, 1), (0.6, 1), (0.6, 0.5), (0, 0.5), (0.9, 0)]
-    T = [(0.5, 0), (0.5, 1), (0, 1), (1, 1)]
-
-    pts = (place(M, 0) + place(R, letter_w + gap) +
-           place(T, 2 * (letter_w + gap)))
-    return _resample(pts, step=1.5)
-
-
 def lamp_design_path():
-    """Stylized single-continuous-line lamp/flame motif -- an original
-    nod to the crest's central icon, NOT a traced reproduction of the
-    official seal (which needs multi-stroke fine detail this arm can't
-    do without a pen-lift axis)."""
+    """A stylized lamp motif drawn in one continuous stroke."""
     local = [
         (0.10, 0.00), (0.90, 0.00), (0.75, 0.15), (0.60, 0.25),
         (0.55, 0.35), (0.65, 0.45), (0.50, 0.85), (0.35, 0.45),
@@ -229,27 +203,23 @@ if __name__ == "__main__":
     sq = build_and_verify("SQUARE", square_path())
     tr = build_and_verify("TRIANGLE", triangle_path())
     ci = build_and_verify("CIRCLE", circle_path())
-    mrt = build_and_verify("MRT_TEXT", mrt_text_path())
     lamp = build_and_verify("LAMP_DESIGN", lamp_design_path())
 
     print("\n" + "=" * 60)
     print("All shapes verified reachable and FK-consistent.")
     print("Angles below are RAW GEOMETRIC angles (deg from +X axis).")
     print("You MUST calibrate a servo-command offset before using these")
-    print("-- see README_5bar.md Calibration section.")
+    print("-- see docs/build-guide/README.md for calibration.")
     print("=" * 60)
 
     emit_arduino("SQUARE", sq)
     emit_arduino("TRIANGLE", tr)
     emit_arduino("CIRCLE", ci)
-    emit_arduino("MRT_TEXT", mrt)
     emit_arduino("LAMP_DESIGN", lamp)
 
 
 # ----------------------------------------------------------------------
-# INDIVIDUAL LARGE LETTERS -- each uses close to the FULL safe zone,
-# since it doesn't have to share width with 2 other letters like the
-# combined mrt_text_path() does. Verify each independently before use.
+# INDIVIDUAL LARGE LETTERS -- each uses close to the full safe zone.
 # ----------------------------------------------------------------------
 def letter_path(shape, size_frac=0.75):
     """shape: 'M', 'R', or 'T'. Returns a large single-stroke version

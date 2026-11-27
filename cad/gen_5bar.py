@@ -1,5 +1,5 @@
 """
-MRT x XLR8 Mechatronics -- 5-Bar Parallel Linkage Pen Plotter
+5-Bar Parallel Linkage Pen Plotter
 Laser-cut part generator (5mm cast acrylic, single sheet)
 
 Symmetric 5-bar: two servos on the base, each driving a proximal link;
@@ -13,13 +13,15 @@ proximal B -> distal B) occupy the SAME 2D silhouette and WILL collide
 in real 3D space unless separated in depth (Z). This file does not (and
 cannot -- it's flat 2D) encode that offset. You create it at assembly
 by mounting Servo B on the included riser plate, which stands it off
-10mm in front of the base plate. See README_5bar.md.
+10mm in front of the base plate. See docs/build-guide/README.md.
 
 Kinematics: symmetric planar 5-bar. Params below match the workspace
 analysis (d=60, La=45, Lb=90 -> ~70x70mm usable draw zone, ~80mm out
 from the shoulders). Don't change La/Lb/d without re-running the
 workspace check in the guide.
 """
+
+from pathlib import Path
 
 import ezdxf
 import math
@@ -277,11 +279,11 @@ def main():
     # Row 4: hub
     build_hub(msp, x, y_row4)
 
-    title = ("MRT x XLR8 -- 5-Bar Pen Plotter | 5mm Cast Acrylic | "
+    title = ("5-Bar Pen Plotter | 5mm Cast Acrylic | "
              f"d={SHOULDER_SEP} La={LA} Lb={LB} | Kerf ref {KERF}mm, compensate in laser software")
     label(msp, MARGIN, SHEET_H - 6, title, height=4.0)
 
-    doc.saveas("/home/claude/xlr8_5bar_parts.dxf")
+    doc.saveas(Path(__file__).with_name("5bar_parts.dxf"))
     print("DXF written.")
 
 

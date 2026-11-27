@@ -1,30 +1,24 @@
-<h1 align="center">
-<br>
-<img width="650" alt="5-bar pen plotter" src="images/arm-with-pen.jpg" />
-<br>
-5-Bar Pen Plotter
-<br>
-</h1>
+# 5-Bar Pen Plotter
 
-<h3 align="center">
+By Mwezi
 
-A 2-servo parallel linkage arm that draws shapes with a pen, controlled from your phone over WiFi!
+![Assembled pen plotter mounted on the bot](images/cover.jpg)
 
-</h3>
+A two-servo parallel linkage that draws with a pen and takes commands over Wi-Fi.
 
-<div align="center">
+## Motion demo
 
-| First motion test | Top view |
-| --- | --- |
-| <img width="260" alt="first motion test" src="media/first-motion-test.gif" /> | <img width="300" alt="top view" src="images/arm-top-view.jpg" /> |
+![The servos moving the pen plotter linkage on the bench](media/first-motion-test.gif)
 
-</div>
+[Watch the full motion test](media/first-motion-test.mp4)
 
-Built for the MRT x XLR8 mechatronics task. Both servos sit on the base and drive two acrylic chains that meet at the pen, so only light links move. That means less wobble than a normal 2-link arm with a servo at the elbow. The full build log is in [JOURNAL.md](JOURNAL.md).
+![top view](images/arm-top-view.jpg)
+
+Both servos sit on the base and drive two acrylic chains that meet at the pen, so only light links move. That means less wobble than a normal 2-link arm with a servo at the elbow. The full build log is in [JOURNAL.md](JOURNAL.md).
 
 ## Specs
 
-| | |
+| Feature | Details |
 | --- | --- |
 | Linkage | symmetric 5-bar, 60mm between the servos, 45mm proximal links, 90mm distal links |
 | Draw zone | 60 x 60mm safe zone, centered about 99mm in front of the servos |
@@ -32,50 +26,42 @@ Built for the MRT x XLR8 mechatronics task. Both servos sit on the base and driv
 | Servos | 2x SG90, servo B raised so the two chains don't collide |
 | Controller | ESP32, servo A on GPIO 18, servo B on GPIO 19 |
 | Control | WiFi hotspot `ArmRemote` with a web page for HOME, X/Y jog and shapes |
-| Shapes | square, triangle, circle, MRT text, large M / R / T, lamp design |
+| Shapes | square, triangle, circle, individual letters, lamp design |
 
 ## How it works
 
 For every point, the code works out where the elbow has to be. The proximal link can only reach a circle around its servo, and the elbow also has to be one distal length from the pen, which is a second circle around the target. The elbow is where the two circles cross, and the servo angle is the direction from the servo to that elbow. This runs once per servo for every point.
 
-<div align="center">
+![two circles](images/ik-two-circles.jpg)
 
-| IK idea | Reachable workspace | Simulated shapes |
-| --- | --- | --- |
-| <img width="260" alt="two circles" src="images/ik-two-circles.jpg" /> | <img width="260" alt="workspace" src="images/workspace.png" /> | <img width="300" alt="shapes" src="images/shapes-check.png" /> |
+![workspace](images/workspace.png)
 
-</div>
+![shapes](images/shapes-check.png)
 
 `ik_and_paths.py` checks every point with forward kinematics before it goes anywhere near the servos. The firmware breaks each move into small steps so the servos have time to get there, because they don't report their position back.
 
 ## Laser cut parts
 
-<div align="center">
-
-| Cut sheet |
-| --- |
-| <img width="650" alt="dxf preview" src="images/dxf-preview.png" /> |
-
-</div>
+![dxf preview](images/dxf-preview.png)
 
 | Part | Qty | What it does |
 | --- | --- | --- |
-| <img width="220" alt="base" src="images/parts/fusion-base.png" /> Base | 1 | holds servo A, the riser for servo B, and bolts onto the chassis through 4 slots |
-| <img width="140" alt="riser" src="images/parts/fusion-servo-b-riser.png" /> Servo B riser | 1 | lifts servo B 10mm so the two chains move in different layers and never collide |
-| <img width="200" alt="proximal" src="images/parts/fusion-proximal-link.png" /> Proximal link | 2 | short stiff arm glued to each servo horn |
-| <img width="220" alt="distal" src="images/parts/fusion-distal-link.png" /> Distal link | 2 | long arm with triangle cutouts to save weight but stay stiff |
-| <img width="170" alt="hub" src="images/parts/fusion-hub.png" /> Hub | 1 | joins both chains on one bolt and clamps the pen holder |
+| [Base](images/parts/fusion-base.png) | 1 | holds servo A, the riser for servo B, and bolts onto the chassis through 4 slots |
+| [Servo B riser](images/parts/fusion-servo-b-riser.png) | 1 | lifts servo B 10mm so the two chains move in different layers and never collide |
+| [Proximal link](images/parts/fusion-proximal-link.png) | 2 | short stiff arm glued to each servo horn |
+| [Distal link](images/parts/fusion-distal-link.png) | 2 | long arm with triangle cutouts to save weight but stay stiff |
+| [Hub](images/parts/fusion-hub.png) | 1 | joins both chains on one bolt and clamps the pen holder |
 
-`cad/gen_5bar.py` writes `cad/xlr8_5bar_parts.dxf`, and `cad/make_steps.py` exports every part as a STEP file into `cad/step`. Change the servo slot, link lengths or pen size at the top of the scripts and run them again. Parts are drawn at true size, so set about 0.15mm kerf in the laser software.
+`cad/gen_5bar.py` writes `cad/5bar_parts.dxf`, and `cad/make_steps.py` exports every part as a STEP file into `cad/step`. Change the servo slot, link lengths or pen size at the top of the scripts and run them again. Parts are drawn at true size, so set about 0.15mm kerf in the laser software.
 
 ## 3D printed parts
 
 | Part | Qty | What it does |
 | --- | --- | --- |
-| <img width="130" alt="nut cap" src="images/parts/nut-lock-cap.png" /> Nut lock cap | 1 per pivot | hex pocket stops the M3 lock nut from turning and covers it so nothing snags |
-| <img width="130" alt="gusset" src="images/parts/shoulder-gusset.png" /> Shoulder gusset | 2 | braces the glued shoulder joint so the link can't tilt on the horn |
-| <img width="130" alt="housing" src="images/parts/pen-holder-housing.png" /> Pen holder housing | 1 | plugs into the hub's 13mm pen bore and guides the carriage |
-| <img width="130" alt="carriage" src="images/parts/pen-holder-carriage.png" /> Pen carriage | 1 | grips the pen and slides in the housing, so the pen floats on the paper |
+| [Nut lock cap](images/parts/nut-lock-cap.png) | 1 per pivot | hex pocket stops the M3 lock nut from turning and covers it so nothing snags |
+| [Shoulder gusset](images/parts/shoulder-gusset.png) | 2 | braces the glued shoulder joint so the link can't tilt on the horn |
+| [Pen holder housing](images/parts/pen-holder-housing.png) | 1 | plugs into the hub's 13mm pen bore and guides the carriage |
+| [Pen carriage](images/parts/pen-holder-carriage.png) | 1 | grips the pen and slides in the housing, so the pen floats on the paper |
 
 STL and 3MF files are in `cad/3d-print`.
 
@@ -101,13 +87,9 @@ Power the servos from a separate battery pack, not the ESP32, and tie all the gr
 
 ## Mounting
 
-<div align="center">
+![chassis](images/chassis-plate.jpg)
 
-| Chassis plate | Arm on the chassis |
-| --- | --- |
-| <img width="300" alt="chassis" src="images/chassis-plate.jpg" /> | <img width="260" alt="arm on chassis" src="images/arm-on-chassis.jpg" /> |
-
-</div>
+![arm on chassis](images/arm-on-chassis.jpg)
 
 The base has 4 slots to bolt it onto the bot chassis. The full assembly and calibration guide is in [docs/build-guide](docs/build-guide/README.md).
 
